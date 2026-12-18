@@ -1,3 +1,13 @@
 {
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "www.timebusinessgroup.org" }],
+      "destination": "https://timebusinessgroup.org/:path",
+      "permanent": true
+    },
+    { "source": "/services/content-creation", "destination": "/services/media", "permanent": true },
+    { "source": "/services/real-estate", "destination": "/services", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

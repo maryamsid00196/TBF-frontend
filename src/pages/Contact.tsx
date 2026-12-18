@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
-import { FiPhone, FiMapPin, FiInstagram, FiMessageSquare, FiFileText, FiZap, FiArrowRight } from 'react-icons/fi'
+import { FiPhone, FiMapPin, FiMessageCircle, FiInstagram, FiMessageSquare, FiFileText, FiZap, FiArrowRight } from 'react-icons/fi'
 import PageHero from '../components/PageHero'
 import SectionBackdrop from '../components/SectionBackdrop'
 import { useContactModal } from '../context/ContactModalContext'
-import { CONTACT_ADDRESS, CONTACT_PHONE_DISPLAY } from '../constants/contact'
+import { CONTACT_ADDRESS, CONTACT_PHONE_DISPLAY, WHATSAPP_DISPLAY, whatsappUrl } from '../constants/contact'
 
 const NEXT_STEPS = [
   { icon: FiMessageSquare, title: 'Tell us what you need', text: 'Send a short message with your goals. No brief required.' },
@@ -16,7 +16,8 @@ export default function Contact() {
 
   const cards = [
     { icon: FiMapPin, label: 'Visit us', value: CONTACT_ADDRESS },
-    { icon: FiPhone, label: 'Call or WhatsApp', value: CONTACT_PHONE_DISPLAY },
+    { icon: FiPhone, label: 'Call us', value: CONTACT_PHONE_DISPLAY },
+    { icon: FiMessageCircle, label: 'WhatsApp', value: WHATSAPP_DISPLAY, href: whatsappUrl() },
     {
       icon: FiInstagram,
       label: 'Follow our work',
@@ -47,7 +48,7 @@ export default function Contact() {
       <section className="relative overflow-hidden py-20 bg-surface">
         <SectionBackdrop variant="surface" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {cards.map(({ icon: Icon, label, value, href }, i) => {
               const body = (
                 <>
