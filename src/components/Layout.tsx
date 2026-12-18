@@ -1,7 +1,6 @@
 import { ReactNode } from 'react'
 import Header from './Header'
 import Footer from './Footer'
-import ContactModal from './ContactModal'
 import JobApplicationModal from './JobApplicationModal'
 
 interface LayoutProps {
@@ -14,7 +13,6 @@ export default function Layout({ children }: LayoutProps) {
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
-      <ContactModal />
       <JobApplicationModal />
     </div>
   )

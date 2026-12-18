@@ -4,6 +4,7 @@ import { motion, useInView, useReducedMotion, AnimatePresence, useScroll, useTra
 import { FiChevronRight, FiCode, FiVideo, FiPlay } from 'react-icons/fi'
 import { HERO_TAGLINES } from '../constants/hero'
 import HeroFloatingSquares from './HeroFloatingSquares'
+import { whatsappUrl } from '../constants/contact'
 
 const DIVISIONS = [
   { icon: FiCode, label: 'Software & AI', to: '/services/software-development' },
@@ -155,13 +156,15 @@ export default function CenteredFutureHero() {
           transition={{ delay: 0.85, duration: 0.45 }}
           className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
-          <Link
-            to="/contact"
+          <a
+            href={whatsappUrl('Hi Time Business Group, I would like to discuss a project.')}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 btn-glow px-9 py-4 text-white font-semibold text-base"
           >
             Get in touch
             <FiChevronRight className="text-lg" aria-hidden />
-          </Link>
+          </a>
           <a
             href="#showreel"
             onClick={(e) => {

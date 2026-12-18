@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, ReactNode } from 'react'
+import { whatsappUrl } from '../constants/contact'
 
 export interface ContactModalInitial {
   service_interest?: string
@@ -22,9 +23,13 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
       value={{
         isOpen,
         initialData,
+        // Every "Get in touch" CTA now opens a WhatsApp chat instead of the backend contact form.
         openModal: (initial) => {
-          setInitialData(initial ?? null)
-          setIsOpen(true)
+          const interest = initial?.service_interest
+          const message = interest
+            ? `Hi Time Business Group, I'm interested in ${interest}.`
+            : 'Hi Time Business Group, I would like to discuss a project.'
+          window.open(whatsappUrl(message), '_blank', 'noopener,noreferrer')
         },
         closeModal: () => {
           setIsOpen(false)
