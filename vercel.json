@@ -1,5 +1,4 @@
 {
-  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     {
@@ -11,5 +10,9 @@
     { "source": "/services/content-creation", "destination": "/services/media", "permanent": true },
     { "source": "/services/real-estate", "destination": "/services", "permanent": true }
   ],
-  "rewrites": [{ "source": "/admin/:path*", "destination": "/app-shell" }, { "source": "/admin", "destination": "/app-shell" }]
+  "rewrites": [
+    { "source": "/admin", "destination": "/app-shell.html" },
+    { "source": "/admin/:path*", "destination": "/app-shell.html" },
+    { "source": "/:path([^.]*)", "destination": "/:path.html" }
+  ]
 }

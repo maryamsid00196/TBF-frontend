@@ -1,5 +1,36 @@
 # GEO Audit Report: Time Business Group (TBG)
 
+## Re-audit: 21 December 2026 (after the SEO release)
+
+**Overall GEO Score: 49/100 (Poor, near Fair), up from 20/100 (Critical)**
+
+I re-fetched every live page as GPTBot, a crawler that doesn't run JavaScript. Every public page now returns its full content, its own title, H1, canonical URL and JSON-LD.
+
+| Category | Before | Now | Change |
+|---|---|---|---|
+| AI Citability | 25 | 60 | The three target pages have 1,100–1,200 words of crawlable copy, a definition-style intro and FAQs. |
+| Brand Authority | 10 | 10 | No off-site profiles or mentions yet. |
+| Content E-E-A-T | 35 | 45 | A real About page and consistent phone numbers. Still no named people or dated case studies. |
+| Technical GEO | 20 | 80 | Pre-rendered HTML, robots.txt, sitemap and llms.txt are live. Canonicals, real 404s and 308 redirects for www, HTTP and old URLs all work. |
+| Schema | 0 | 75 | Organization, WebSite, Service, FAQPage and BreadcrumbList are in place. No Person or VideoObject, and `sameAs` lists only Instagram. |
+| Platform Optimization | 15 | 35 | All AI crawlers can read the site, but it isn't indexed yet and has no Google Business Profile. |
+
+**Search visibility:** A `site:timebusinessgroup.org` search returned no indexed pages. A brand search for "Time Business Group" Dubai returned only similarly named companies. This is expected a few days after launch, and I can't check exact Google positions in Dubai without Search Console data.
+
+**New issues found in this re-audit:**
+
+1. **Google verification file now redirects (high).** `/googled922e6c4979fd598.html` returns a 308 redirect to `/googled922e6c4979fd598`. This happens because of `cleanUrls` in `vercel.json`. Google re-checks the file periodically, and the redirect may cause Search Console verification to fail.
+   **Fix:** Replace `cleanUrls` with a rewrite from `/:path` to `/:path.html`, so real `.html` files are served as they are.
+2. **Security headers are still missing (medium).** Only HSTS is set.
+3. **No `og:image` (low).**
+4. **`/admin` returns 200 (low).** It is marked noindex, so this is acceptable.
+
+**Next score jumps** come from off-site work (see `OFFSITE-SEO-PLAN.md`): Google Business Profile, LinkedIn, Clutch, YouTube and client credit links. Named leadership on /about and real case studies with numbers also help. Together these should put the score at 60–65 or higher.
+
+---
+
+## Original audit: 18 December 2026
+
 **Audit Date:** 18 December 2026
 **URL:** https://timebusinessgroup.org/
 **Business Type:** Agency / Services (software, AI pipelines, media production). It also has a local-business side: an office in Dubai.
