@@ -14,6 +14,13 @@ const { render, getPageMeta, PRERENDER_PATHS, SITE_URL } = await import(
   pathToFileURL(join(ssrDir, 'entry-server.js')).href
 )
 
+// Each pre-rendered page needs a rewrite in vercel.json (/about -> /about.html).
+// Unknown paths have none, so Vercel serves 404.html with a real 404 status.
+const vercel = JSON.parse(await readFile(join(root, 'vercel.json'), 'utf8'))
+const rewritten = new Set((vercel.rewrites ?? []).map((r) => r.source))
+const missing = PRERENDER_PATHS.filter((p) => p !== '/' && !rewritten.has(p))
+if (missing.length) throw new Error(`Add these routes to "rewrites" in vercel.json: ${missing.join(', ')}`)
+
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 if (!template.includes('<!--app-html-->')) throw new Error('index.html is missing the <!--app-html--> marker')
 

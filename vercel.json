@@ -3,16 +3,66 @@
   "redirects": [
     {
       "source": "/:path(.*)",
-      "has": [{ "type": "host", "value": "www.timebusinessgroup.org" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.timebusinessgroup.org"
+        }
+      ],
       "destination": "https://timebusinessgroup.org/:path",
       "permanent": true
     },
-    { "source": "/services/content-creation", "destination": "/services/media", "permanent": true },
-    { "source": "/services/real-estate", "destination": "/services", "permanent": true }
+    {
+      "source": "/services/content-creation",
+      "destination": "/services/media",
+      "permanent": true
+    },
+    {
+      "source": "/services/real-estate",
+      "destination": "/services",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/admin", "destination": "/app-shell.html" },
-    { "source": "/admin/:path*", "destination": "/app-shell.html" },
-    { "source": "/:path([^.]*)", "destination": "/:path.html" }
+    {
+      "source": "/admin",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/services/ai-automation",
+      "destination": "/services/ai-automation.html"
+    },
+    {
+      "source": "/services/website-development",
+      "destination": "/services/website-development.html"
+    },
+    {
+      "source": "/services/media",
+      "destination": "/services/media.html"
+    },
+    {
+      "source": "/services/software-development",
+      "destination": "/services/software-development.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/careers",
+      "destination": "/careers.html"
+    }
   ]
 }
