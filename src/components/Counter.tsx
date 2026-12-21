@@ -10,7 +10,8 @@ interface CounterProps {
 }
 
 export default function Counter({ end, suffix = '', duration = 2, inView }: CounterProps) {
-  const [count, setCount] = useState(0)
+  // Pre-rendered HTML (no window) shows the real number for crawlers; the browser animates from 0.
+  const [count, setCount] = useState(() => (typeof window === 'undefined' ? end : 0))
 
   useEffect(() => {
     if (!inView) return

@@ -65,7 +65,7 @@ function FilmVisual() {
       >
         {frames.map((p, i) => (
           <div key={i} className="h-36 aspect-[9/16] shrink-0 overflow-hidden rounded-lg border border-white/10">
-            <img src={src(p.slug, 'jpg')} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <img src={src(p.slug, 'jpg')} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
           </div>
         ))}
       </motion.div>

@@ -12,12 +12,15 @@ Key facts:
 
 ## Services
 
-- [Software & AI](https://timebusinessgroup.org/services/software-development): AI pipelines and automation, web platforms, mobile apps, APIs and integrations. TBG runs AI content pipelines in production that ingest footage, create branded reels, write captions, check every file and publish to Instagram, TikTok, YouTube and Google every day.
-- [Media](https://timebusinessgroup.org/services/media): concept and pre-production, production, post-production, CGI and VFX, brand and graphic design, and social media management.
-- [All services](https://timebusinessgroup.org/services): overview of every service and how a project runs, step by step.
+- [AI Automation](https://timebusinessgroup.org/services/ai-automation): AI automation agency in Dubai. AI content and marketing pipelines, AI agents and WhatsApp assistants, document AI, reporting and workflow automation. TBG runs AI content pipelines in production that ingest footage, create branded reels, write captions, check every file and publish to Instagram, TikTok, YouTube and Google every day.
+- [Website Development](https://timebusinessgroup.org/services/website-development): website design and development in Dubai. Custom business websites, e-commerce stores, web apps such as booking systems, quote builders, client portals and dashboards, with SEO built in.
+- [Media Production](https://timebusinessgroup.org/services/media): media and video production company in Dubai. Concept and scripts, filming, photography, editing, colour, CGI, VFX, AI video, brand design and social media management, all in-house.
+- [Software & Mobile Apps](https://timebusinessgroup.org/services/software-development): custom software development and iOS/Android apps.
+- [All services](https://timebusinessgroup.org/services): overview of every service and how a project runs.
 
 ## Company
 
-- [Home](https://timebusinessgroup.org/): company story, milestones, showreel, client list and testimonials.
+- [Home](https://timebusinessgroup.org/): showreel, AI pipeline, client list and testimonials.
+- [About](https://timebusinessgroup.org/about): company facts, history since 2010, divisions and clients.
 - [Contact](https://timebusinessgroup.org/contact): address, phone, WhatsApp and Instagram.
 - [Careers](https://timebusinessgroup.org/careers): open roles for engineers, editors and creatives.

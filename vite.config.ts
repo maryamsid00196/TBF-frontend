@@ -3,6 +3,10 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  // Bundle these into the server build used by scripts/prerender.mjs (their CommonJS/ESM entry points don't load cleanly in Node).
+  ssr: {
+    noExternal: ['react-icons', 'framer-motion'],
+  },
   server: {
     port: 3000,
     proxy: {

@@ -8,7 +8,29 @@ import { useContactModal } from '../context/ContactModalContext'
 
 const INDEX = [
   {
-    division: 'Software & AI',
+    division: 'AI Automation',
+    slug: 'ai-automation',
+    accent: '#22d3ee',
+    items: [
+      { label: 'AI content & marketing pipelines', anchor: 'pipelines' },
+      { label: 'AI agents & WhatsApp assistants', anchor: 'agents' },
+      { label: 'Workflow & process automation', anchor: 'workflows' },
+      { label: 'AI automation FAQ', anchor: 'faq' },
+    ],
+  },
+  {
+    division: 'Website Development',
+    slug: 'website-development',
+    accent: '#818cf8',
+    items: [
+      { label: 'Business & marketing websites', anchor: 'websites' },
+      { label: 'E-commerce websites', anchor: 'ecommerce' },
+      { label: 'Web apps, portals & dashboards', anchor: 'web-apps' },
+      { label: 'SEO & performance', anchor: 'seo' },
+    ],
+  },
+  {
+    division: 'Software & Mobile Apps',
     slug: 'software-development',
     accent: '#22d3ee',
     items: [
@@ -19,7 +41,7 @@ const INDEX = [
     ],
   },
   {
-    division: 'Media',
+    division: 'Media Production',
     slug: 'media',
     accent: '#c084fc',
     items: [

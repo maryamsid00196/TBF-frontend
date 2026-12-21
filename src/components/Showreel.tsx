@@ -217,7 +217,7 @@ export default function Showreel() {
                       >
                         <img
                           src={src(item.slug, 'jpg')}
-                          alt=""
+                          alt={`${item.title}, ${item.category} video by Time Business Group`}
                           draggable={false}
                           className="absolute inset-0 h-full w-full object-cover"
                         />
@@ -312,7 +312,7 @@ export default function Showreel() {
                 aria-label={`Play ${item.title}`}
                 aria-current={active}
               >
-                <img src={src(item.slug, 'jpg')} alt="" className="h-full w-full object-cover" />
+                <img src={src(item.slug, 'jpg')} alt={item.title} className="h-full w-full object-cover" />
               </button>
             )
           })}

@@ -8,17 +8,18 @@ const columns = [
   {
     title: 'Services',
     links: [
-      { label: 'Software & AI', path: '/services/software-development' },
-      { label: 'Media', path: '/services/media' },
-      { label: 'AI Pipelines', path: '/services/software-development#ai' },
+      { label: 'AI Automation', path: '/services/ai-automation' },
+      { label: 'Website Development', path: '/services/website-development' },
+      { label: 'Media Production', path: '/services/media' },
+      { label: 'Software & Mobile Apps', path: '/services/software-development' },
       { label: 'Our Work', path: '/#showreel' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { label: 'Our Story', path: '/#story' },
-      { label: 'Why TBG', path: '/#different' },
+      { label: 'About Us', path: '/about' },
+      { label: 'Why TBG', path: '/about#different' },
       { label: 'Careers', path: '/careers' },
       { label: 'Contact', path: '/contact' },
     ],

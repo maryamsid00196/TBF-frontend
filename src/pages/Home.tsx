@@ -8,6 +8,7 @@ import SectionTransitionDivider, {
 import AIPipelineShowcase from '../components/AIPipelineShowcase'
 import Showreel from '../components/Showreel'
 import HomeServices from '../components/HomeServices'
+import CoreServices from '../components/CoreServices'
 import {
   OurStorySection,
   DifferentiatorsSection,
@@ -50,6 +51,8 @@ export default function Home() {
       <HomeServices />
 
       <SectionShapeBridge shape="steps" tone="surface-primary" />
+
+      <CoreServices />
 
       <Showreel />
 

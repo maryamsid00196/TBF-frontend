@@ -6,17 +6,20 @@ import { useContactModal } from '../context/ContactModalContext'
 import { CONTACT_PHONE_DISPLAY } from '../constants/contact'
 
 const TBG_SERVICES = [
-  { label: 'Media', path: '/services/media' },
-  { label: 'Software & AI', path: '/services/software-development' },
+  { label: 'AI Automation', path: '/services/ai-automation' },
+  { label: 'Website Development', path: '/services/website-development' },
+  { label: 'Media Production', path: '/services/media' },
+  { label: 'Software & Mobile Apps', path: '/services/software-development' },
 ]
 
 const menuItems = [
   {
     label: 'About Us',
-    path: '/#story',
+    path: '/about',
     children: [
-      { label: 'Our Story', path: '/#story' },
-      { label: 'Why TBG', path: '/#different' },
+      { label: 'About TBG', path: '/about' },
+      { label: 'Our Story', path: '/about#story' },
+      { label: 'Why TBG', path: '/about#different' },
     ],
   },
   {

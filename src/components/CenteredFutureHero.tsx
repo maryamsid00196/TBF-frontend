@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView, useReducedMotion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { FiChevronRight, FiCode, FiVideo, FiPlay } from 'react-icons/fi'
@@ -94,9 +94,10 @@ export default function CenteredFutureHero() {
           variants={{ visible: { transition: { staggerChildren: 0.09 } }, hidden: {} }}
         >
           {words.map((word, i) => (
+            <Fragment key={i}>
+            {i > 0 && ' '}
             <motion.span
-              key={i}
-              className={`inline-block mr-[0.22em] last:mr-0 ${word === 'future.' ? 'text-shimmer-brand' : ''}`}
+              className={`inline-block ${word === 'future.' ? 'text-shimmer-brand' : ''}`}
               variants={{
                 visible: { opacity: 1, y: 0, filter: 'blur(0px)', rotateX: 0 },
                 hidden: { opacity: 0, y: 30, filter: 'blur(10px)', rotateX: -40 },
@@ -105,6 +106,7 @@ export default function CenteredFutureHero() {
             >
               {word}
             </motion.span>
+            </Fragment>
           ))}
         </motion.h1>
 

@@ -7,180 +7,8 @@ import CaseStudies from '../components/CaseStudies'
 import Showreel from '../components/Showreel'
 import PageHero, { CTABand } from '../components/PageHero'
 import SectionBackdrop from '../components/SectionBackdrop'
+import { CONTENT, type Block, type ServiceContent } from '../content/services'
 
-type Feature = { title: string; text: string }
-type Block = {
-  id: string
-  label: string
-  title: string
-  description: string
-  features: Feature[]
-  idealFor: string
-  serviceInterest: string
-}
-
-type ServiceContent = {
-  name: string
-  label: string
-  title: string
-  highlight: string
-  description: string
-  accent: string
-  stats: [string, string][]
-  blocks: Block[]
-  cta: string
-}
-
-const CONTENT: Record<string, ServiceContent> = {
-  'software-development': {
-    name: 'Software & AI',
-    label: 'Software & AI',
-    title: 'Software that',
-    highlight: 'works while you sleep.',
-    description:
-      'AI pipelines, web platforms and mobile apps built around how your business actually runs. We design, build, launch and keep improving them.',
-    accent: '#22d3ee',
-    stats: [
-      ['7/7', 'pipelines running daily'],
-      ['4+', 'channels automated'],
-      ['End-to-end', 'design to launch'],
-    ],
-    cta: 'Have a process that should run itself?',
-    blocks: [
-      {
-        id: 'ai',
-        label: 'AI & Automation',
-        title: 'AI Pipelines & Automation',
-        description:
-          'Turn repetitive work into systems that run themselves, from content production to reporting to customer replies.',
-        features: [
-          { title: 'Content & marketing pipelines', text: 'Footage in, branded posts out, published daily across every channel.' },
-          { title: 'Process automation', text: 'Bots that fill sheets, post updates, chase follow-ups and log every run.' },
-          { title: 'AI agents & assistants', text: 'Chat and WhatsApp assistants trained on your services, prices and tone.' },
-          { title: 'Document & data AI', text: 'Invoices, receipts and forms read automatically and turned into clean data.' },
-          { title: 'Analytics & scorecards', text: 'Weekly dashboards that pull rankings, reviews and sales into one view.' },
-        ],
-        idealFor: 'Teams losing hours every week to manual, repeatable work.',
-        serviceInterest: 'Software Development - AI',
-      },
-      {
-        id: 'web',
-        label: 'Web',
-        title: 'Web Platforms',
-        description: 'Fast, design-led websites and web apps that convert visitors and run your operations.',
-        features: [
-          { title: 'Marketing websites', text: 'Sites built to load fast, rank well and turn visitors into enquiries.' },
-          { title: 'Web apps & portals', text: 'Client portals, booking systems, quote builders and internal tools.' },
-          { title: 'Dashboards & admin panels', text: 'Live data, role-based access and reports your team will actually use.' },
-          { title: 'E-commerce', text: 'Online stores with payments, inventory and delivery integrations.' },
-          { title: 'APIs & integrations', text: 'Connect your CRM, accounting, WhatsApp and Google tools.' },
-        ],
-        idealFor: 'Businesses that have outgrown spreadsheets and template websites.',
-        serviceInterest: 'Software Development - Web',
-      },
-      {
-        id: 'mobile',
-        label: 'Mobile',
-        title: 'Mobile Apps',
-        description: 'iOS and Android apps with a native feel, from first prototype to App Store launch.',
-        features: [
-          { title: 'Cross-platform & native', text: 'One codebase for iOS and Android, or fully native when performance demands it.' },
-          { title: 'UX & product design', text: 'Clickable prototypes tested with real users before development starts.' },
-          { title: 'Offline & performance', text: 'Apps that stay fast on slow networks and keep working offline.' },
-          { title: 'Launch & growth', text: 'Store submission, analytics, push notifications and ongoing updates.' },
-        ],
-        idealFor: 'Startups launching a product and brands building customer apps.',
-        serviceInterest: 'Software Development - Mobile',
-      },
-    ],
-  },
-  media: {
-    name: 'Media',
-    label: 'Media',
-    title: 'Content that',
-    highlight: 'people stop for.',
-    description:
-      'Commercials, CGI, AI video, photography and social media, made in-house from the first idea to the final post.',
-    accent: '#c084fc',
-    stats: [
-      ['In-house', 'crew & editors'],
-      ['CGI + AI', 'production'],
-      ['Daily', 'social content'],
-    ],
-    cta: 'Ready for content that performs?',
-    blocks: [
-      {
-        id: 'pre-production',
-        label: 'Pre-production',
-        title: 'Concept & Pre-production',
-        description: 'Every great piece starts on paper. We shape the idea before a camera rolls.',
-        features: [
-          { title: 'Creative concepts', text: 'Campaign ideas built around your audience and your goal.' },
-          { title: 'Scriptwriting', text: 'Scripts, voice-overs and hooks written for each platform.' },
-          { title: 'Storyboards & shot lists', text: 'Every frame planned so shoot days run on time and on budget.' },
-        ],
-        idealFor: 'Brand launches, campaigns and product films.',
-        serviceInterest: 'Media - Pre-production',
-      },
-      {
-        id: 'production',
-        label: 'Production',
-        title: 'Production',
-        description: 'Professional crews, cinema cameras and AI tools where they add real value.',
-        features: [
-          { title: 'Cinematography', text: 'Commercials, brand films and short-form content shot to broadcast standard.' },
-          { title: 'Photography', text: 'Product, property, food and portrait photography.' },
-          { title: 'AI video & imagery', text: 'AI-generated scenes and visuals that would be impossible or costly to film.' },
-          { title: 'Sound recording', text: 'Clean on-set audio, voice-over recording and podcasts.' },
-        ],
-        idealFor: 'Brands that need premium footage without agency overheads.',
-        serviceInterest: 'Media - Production',
-      },
-      {
-        id: 'post-production',
-        label: 'Post-production',
-        title: 'Post-production, CGI & VFX',
-        description: 'Where raw footage becomes a finished film.',
-        features: [
-          { title: 'Editing', text: 'Pacing, story and platform-specific cuts from a single shoot.' },
-          { title: 'Colour grading', text: 'A consistent cinematic look across every deliverable.' },
-          { title: 'CGI & 3D', text: 'Product renders, 3D animation and CGI ads like the ones in our showreel.' },
-          { title: 'Motion graphics & VFX', text: 'Animated titles, effects and compositing.' },
-        ],
-        idealFor: 'Ads, product launches and anything that needs to look world-class.',
-        serviceInterest: 'Media - Post-production',
-      },
-      {
-        id: 'graphic-design',
-        label: 'Design',
-        title: 'Brand & Graphic Design',
-        description: 'Visual identities that look consistent everywhere your brand appears.',
-        features: [
-          { title: 'Brand identity', text: 'Logos, colour, typography and brand guidelines.' },
-          { title: 'Marketing creative', text: 'Campaign key visuals, ads and print.' },
-          { title: 'Social templates', text: 'Branded templates your team can reuse every week.' },
-        ],
-        idealFor: 'New businesses and brands ready for a refresh.',
-        serviceInterest: 'Media - Graphic Design',
-      },
-      {
-        id: 'social-media',
-        label: 'Social',
-        title: 'Social Media Management',
-        description:
-          'Daily content and growth across Instagram, TikTok, YouTube and Google, powered by our AI content pipeline.',
-        features: [
-          { title: 'Daily posting', text: 'A steady stream of reels and posts, each checked before it goes live.' },
-          { title: 'Paid ads', text: 'Meta, TikTok and Google campaigns tracked to leads and sales.' },
-          { title: 'SEO & Google Business', text: 'Local search and Maps visibility so customers find you first.' },
-          { title: 'Influencer partnerships', text: 'Creator outreach, briefs and collaboration management.' },
-        ],
-        idealFor: 'Local businesses that want to be visible every day without the effort.',
-        serviceInterest: 'Media - Social Media Management',
-      },
-    ],
-  },
-}
 
 function ServiceBlock({
   block,
@@ -235,6 +63,16 @@ function ServiceBlock({
             Request this service
             <FiArrowRight className="transition group-hover:translate-x-1" />
           </button>
+          {block.more && (
+            <Link
+              to={block.more.to}
+              className="group mt-4 ml-1 inline-flex items-center gap-2 text-sm font-semibold sm:ml-4"
+              style={{ color: accent }}
+            >
+              {block.more.label}
+              <FiArrowRight className="transition group-hover:translate-x-1" />
+            </Link>
+          )}
         </motion.div>
 
         <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
@@ -259,6 +97,103 @@ function ServiceBlock({
               <h3 className="mt-3 font-heading text-lg font-semibold text-white">{f.title}</h3>
               <p className="mt-2 text-sm text-white/60 leading-relaxed">{f.text}</p>
             </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function IntroSection({ c }: { c: ServiceContent }) {
+  return (
+    <section id="overview" className="relative overflow-hidden py-20 lg:py-24 bg-surface scroll-mt-24">
+      <SectionBackdrop variant="surface" />
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="font-heading text-3xl lg:text-4xl font-bold text-white tracking-tight">{c.intro.heading}</h2>
+        <div className="mt-6 space-y-5 text-lg text-white/70 leading-relaxed">
+          {c.intro.paragraphs.map((p) => (
+            <p key={p.slice(0, 32)}>{p}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ProcessSection({ c }: { c: ServiceContent }) {
+  if (!c.process) return null
+  return (
+    <section id="process" className="relative overflow-hidden py-20 lg:py-24 bg-primary scroll-mt-24">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="font-heading text-3xl lg:text-4xl font-bold text-white tracking-tight text-center">{c.process.heading}</h2>
+        <ol className="mt-12 grid gap-5 md:grid-cols-5">
+          {c.process.steps.map((st, i) => (
+            <li key={st.title} className="rounded-2xl border border-white/10 bg-[#0d1324]/80 p-6">
+              <span className="font-mono text-xs" style={{ color: c.accent }}>
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="mt-3 font-heading text-lg font-semibold text-white">{st.title}</h3>
+              <p className="mt-2 text-sm text-white/60 leading-relaxed">{st.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+function FaqSection({ c }: { c: ServiceContent }) {
+  return (
+    <section id="faq" className="relative overflow-hidden py-20 lg:py-24 bg-surface scroll-mt-24">
+      <SectionBackdrop variant="surface" />
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p className="section-label mb-3" style={{ color: c.accent, background: `${c.accent}1a`, borderColor: `${c.accent}40` }}>
+          FAQ
+        </p>
+        <h2 className="font-heading text-3xl lg:text-4xl font-bold text-white tracking-tight">
+          {c.name}: frequently asked questions
+        </h2>
+        <div className="mt-10 divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#0d1324]/80">
+          {c.faqs.map((f, i) => (
+            <details key={f.q} className="group p-6" open={i === 0}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-lg font-semibold text-white">
+                <h3 className="text-lg">{f.q}</h3>
+                <span className="shrink-0 text-2xl leading-none text-white/40 transition group-open:rotate-45" aria-hidden>
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 text-white/65 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function RelatedSection({ c }: { c: ServiceContent }) {
+  const items = c.related.map((slug) => ({ slug, s: CONTENT[slug] })).filter((x) => x.s)
+  if (!items.length) return null
+  return (
+    <section className="relative overflow-hidden py-16 bg-primary">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="font-heading text-2xl lg:text-3xl font-bold text-white tracking-tight">Related services</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {items.map(({ slug, s }) => (
+            <Link
+              key={slug}
+              to={`/services/${slug}`}
+              className="group rounded-2xl border border-white/10 bg-[#0d1324]/80 p-6 transition hover:-translate-y-1 hover:border-white/25"
+            >
+              <p className="font-mono text-xs uppercase tracking-wider" style={{ color: s.accent }}>
+                {s.label}
+              </p>
+              <h3 className="mt-3 font-heading text-xl font-semibold text-white">{s.name}</h3>
+              <p className="mt-2 text-sm text-white/60 leading-relaxed line-clamp-3">{s.description}</p>
+              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white/80 group-hover:text-white">
+                Learn more <FiArrowRight className="transition group-hover:translate-x-1" />
+              </span>
+            </Link>
           ))}
         </div>
       </div>
@@ -303,6 +238,7 @@ export default function ServiceDetail() {
     ...(slug === 'software-development' ? [{ id: 'work', label: 'Our work' }] : []),
     ...(slug === 'media' ? [{ id: 'portfolio', label: 'Showreel' }] : []),
     ...c.blocks.map((b) => ({ id: b.id, label: b.title })),
+    { id: 'faq', label: 'FAQ' },
   ]
 
   const request = (interest: string) => openModal({ service_interest: interest })
@@ -344,6 +280,8 @@ export default function ServiceDetail() {
         </div>
       </PageHero>
 
+      <IntroSection c={c} />
+
       {slug === 'software-development' && <CaseStudies />}
       {slug === 'media' && (
         <div id="portfolio" className="scroll-mt-20">
@@ -354,6 +292,12 @@ export default function ServiceDetail() {
       {c.blocks.map((b, i) => (
         <ServiceBlock key={b.id} block={b} index={i} accent={c.accent} onRequest={request} />
       ))}
+
+      <ProcessSection c={c} />
+
+      <FaqSection c={c} />
+
+      <RelatedSection c={c} />
 
       <CTABand title={c.cta} onPrimary={() => openModal({ service_interest: slug === 'software-development' ? 'Software Development' : c.name })} primaryLabel="Talk to our team" />
     </>

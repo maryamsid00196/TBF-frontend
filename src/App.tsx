@@ -10,12 +10,15 @@ import ServiceDetail from './pages/ServiceDetail'
 import Contact from './pages/Contact'
 import Careers from './pages/Careers'
 import Admin from './pages/Admin'
+import NotFound from './pages/NotFound'
+import Seo from './components/Seo'
 
 function App() {
   return (
     <ContactModalProvider>
       <JobApplicationModalProvider>
         <ScrollToTop />
+        <Seo />
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -25,6 +28,7 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/careers" element={<Careers />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Layout>
       </JobApplicationModalProvider>
